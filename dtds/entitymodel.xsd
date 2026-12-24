@@ -525,7 +525,24 @@ under the License.
     </xs:element>
     <xs:attributeGroup name="attlist.extend-entity">
         <xs:attribute name="entity-name" type="xs:string" use="required"/>
-        <xs:attribute name="default-resource-name" type="xs:string"/>
+        <xs:attribute name="default-resource-name" type="xs:string">
+            <xs:annotation>
+                <xs:documentation>
+                    Replaces the entity's default-resource-name. Use add-resource-name to append instead.
+                </xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="add-resource-name" type="xs:string">
+            <xs:annotation>
+                <xs:documentation>
+                    Appends one or more comma-separated resource bundle names to the entity's
+                    existing default-resource-name (duplicates skipped). Applied after
+                    default-resource-name on the same extend-entity. Prefer this when modules
+                    contribute labels for shared catalog entities (StatusItem, Enumeration,
+                    CommonUiAction, etc.).
+                </xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
         <xs:attribute name="dependent-on" type="xs:string"/>
         <xs:attribute name="sequence-bank-size" type="xs:string">
             <xs:annotation>
